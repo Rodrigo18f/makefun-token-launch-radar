@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Launch Radar</title>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="../data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><a class="brand" href="index.html"><span aria-hidden="true">◉</span> Launch Radar</a><button id="method" type="button">Methodology ↗</button></header>
+    <section class="hero">
+      <div><p class="eyebrow">DEFI LAUNCH INTELLIGENCE</p><h1>Launch Radar</h1><p class="intro">Estimate what a launch could be worth. Compare the effort and conditions for farming it.</p></div>
+      <div class="snapshot"><b>SNAPSHOT</b><span id="date">—</span><small>DefiLlama · sealed data</small></div>
+      <div class="rings" aria-hidden="true"></div>
+    </section>
+    <section class="metrics" aria-label="Snapshot statistics">
+      <article><span>Ranked candidates</span><strong id="candidates">—</strong><small id="universe"></small></article>
+      <article><span>Official watchlist</span><strong id="coverage">—</strong><small>All watchlist protocols included</small></article>
+      <article><span>Market-cap peers</span><strong id="peers">—</strong><small id="excluded"></small></article>
+    </section>
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head"><div><h2 id="board-title">Protocol board</h2><p id="count" aria-live="polite"></p></div>
+        <div class="views" aria-label="Sort order"><button type="button" data-sort="value">Launch value</button><button type="button" data-sort="farm">Farm readiness</button></div>
+      </div>
+      <div class="filters">
+        <label>Search<input id="search" placeholder="Protocol or network"></label>
+        <label>Category<select id="category"><option value="">All categories</option></select></label>
+        <label>Scope<select id="scope"><option value="">All candidates</option><option value="watch">Official watchlist</option><option value="early">Expanded screen</option></select></label>
+        <button id="reset" type="button">Clear filters</button>
+      </div>
+      <div class="table-scroll"><table><thead><tr><th scope="col">Rank</th><th scope="col">Protocol</th><th scope="col">TVL</th><th scope="col">7d TVL</th><th scope="col">Launch value</th><th scope="col">Farm score</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="pagination"><button id="prev" type="button">← Previous</button><span id="page"></span><button id="next" type="button">Next →</button></div>
+    </section>
+    <footer>Source: DefiLlama competition snapshot. Market-cap proxy conditional on a launch. Farm readiness is an estimate of operational friction.</footer>
+    <noscript>Enable JavaScript to view the offline dashboard.</noscript>
+  </main>
+  <dialog id="modal"><div class="dialog-top"><span id="modal-label" class="eyebrow"></span><button id="close" aria-label="Close detail" type="button">Close ×</button></div><div id="detail"></div></dialog>
+</body>
+</html>
